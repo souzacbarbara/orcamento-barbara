@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial — Bárbara Cordova</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { font-family: 'DM Sans', sans-serif; background: #111110; color: #e8e0d4; }
+
+  .nav {
+    display: flex; justify-content: center; gap: 4px;
+    padding: 1.2rem 1.8rem 0;
+    position: sticky; top: 0; background: #111110; z-index: 10;
+    border-bottom: 1px solid rgba(232,224,212,0.07);
+  }
+  .nav-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11.5px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(232,224,212,0.38);
+    background: none; border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.7rem 1.2rem; cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-btn.active { color: #f0e8dc; border-bottom-color: #e05a1a; }
+
+  .page { display: none; padding: 2rem 1.8rem 2.2rem; max-width: 600px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  .header { text-align: center; margin-bottom: 2rem; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 10.5px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: #c9c0b4; margin-bottom: 1.1rem;
+  }
+  .tag-line { width: 22px; height: 1px; background: #e05a1a; }
+  .title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.9rem; font-weight: 700;
+    color: #f0e8dc; line-height: 1.2; margin-bottom: 0.5rem;
+  }
+  .subtitle { font-size: 12.5px; color: rgba(232,224,212,0.38); letter-spacing: 0.05em; }
+
+  .plans {
+    display: flex; flex-direction: column; gap: 1px;
+    border: 1px solid rgba(232,224,212,0.1);
+    border-radius: 14px; overflow: hidden; margin-bottom: 1.6rem;
+  }
+  .plan-card { background: #161614; padding: 1.3rem 1.4rem; }
+  .plan-card + .plan-card { border-top: 1px solid rgba(232,224,212,0.07); }
+  .plan-card.mid { background: #191917; }
+
+  .plan-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; gap: 1rem; }
+  .plan-left { display: flex; align-items: center; gap: 10px; }
+
+  .video-pill {
+    background: #e05a1a; color: #fff;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.08em;
+    padding: 3px 10px; border-radius: 100px; white-space: nowrap; flex-shrink: 0;
+  }
+  .plan-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.05rem; font-weight: 700; color: #f0e8dc;
+  }
+  .plan-price { text-align: right; flex-shrink: 0; }
+  .price-amount {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem; font-weight: 700; color: #f0e8dc; line-height: 1;
+  }
+  .price-period { font-size: 10.5px; color: rgba(232,224,212,0.3); margin-top: 2px; letter-spacing: 0.04em; }
+
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 1.2rem; }
+  .feat { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; color: rgba(232,224,212,0.52); line-height: 1.45; }
+  .feat-mark { width: 4px; height: 4px; border-radius: 50%; background: rgba(224,90,26,0.7); flex-shrink: 0; margin-top: 5px; }
+
+  .footer { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .footer-line { flex: 1; height: 1px; background: rgba(232,224,212,0.07); }
+  .footer-text { font-size: 10.5px; color: rgba(232,224,212,0.3); letter-spacing: 0.06em; }
+  .orange { color: #e05a1a; }
+
+  .process-intro { font-size: 13px; color: rgba(232,224,212,0.45); text-align: center; margin-bottom: 2rem; line-height: 1.7; }
+
+  .steps { display: flex; flex-direction: column; }
+  .step { display: flex; gap: 1.1rem; }
+  .step-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid rgba(232,224,212,0.15); background: #161614;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500; color: #e05a1a; flex-shrink: 0; z-index: 1;
+  }
+  .step-connector { width: 1px; flex: 1; background: rgba(232,224,212,0.08); margin: 4px 0; min-height: 16px; }
+  .step:last-child .step-connector { display: none; }
+  .step-body { padding: 0.05rem 0 1.5rem; }
+  .step-tool { display: inline-block; font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(224,90,26,0.8); margin-bottom: 3px; }
+  .step-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; font-weight: 700; color: #f0e8dc; margin-bottom: 0.35rem; line-height: 1.3; }
+  .step-desc { font-size: 12.5px; color: rgba(232,224,212,0.48); line-height: 1.65; }
+  .step-desc strong { color: rgba(232,224,212,0.75); font-weight: 500; }
+  .client-tag {
+    display: inline-block; font-size: 9px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(232,224,212,0.4); border: 1px solid rgba(232,224,212,0.15);
+    border-radius: 100px; padding: 2px 8px; margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="showPage('planos', this)">Planos</button>
+    <button class="nav-btn" onclick="showPage('processo', this)">Como funciona</button>
+  </div>
+
+  <!-- PLANOS -->
+  <div class="page active" id="page-planos">
+    <div class="header">
+      <div class="tag"><span class="tag-line"></span>Proposta Comercial<span class="tag-line"></span></div>
+      <h1 class="title">Criação de Conteúdos<br>para Instagram</h1>
+      <p class="subtitle">Três planos. Um objetivo: crescer com consistência.</p>
+    </div>
+
+    <div class="plans">
+      <div class="plan-card">
+        <div class="plan-top">
+          <div class="plan-left"><span class="video-pill">4 reels</span><h2 class="plan-name">Essencial</h2></div>
+          <div class="plan-price"><div class="price-amount">R$ 550</div><div class="price-period">por mês</div></div>
+        </div>
+        <div class="features">
+          <div class="feat"><span class="feat-mark"></span><span>Direcionamento de reels</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>2 direcionamentos de arte</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>Ideias de stories</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>1 encontro mensal</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>Edição de 4 reels/mês</span></div>
+        </div>
+      </div>
+
+      <div class="plan-card mid">
+        <div class="plan-top">
+          <div class="plan-left"><span class="video-pill">6 reels</span><h2 class="plan-name">Crescimento</h2></div>
+          <div class="plan-price"><div class="price-amount">R$ 750</div><div class="price-period">por mês</div></div>
+        </div>
+        <div class="features">
+          <div class="feat"><span class="feat-mark"></span><span>Direcionamento de reels</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>2 direcionamentos de arte</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>Ideias de stories</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>1 encontro mensal</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>Edição de 6 reels/mês</span></div>
+        </div>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-top">
+          <div class="plan-left"><span class="video-pill">8 reels</span><h2 class="plan-name">Presença</h2></div>
+          <div class="plan-price"><div class="price-amount">R$ 950</div><div class="price-period">por mês</div></div>
+        </div>
+        <div class="features">
+          <div class="feat"><span class="feat-mark"></span><span>Direcionamento de reels</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>2 direcionamentos de arte</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>Ideias de stories</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>1 encontro mensal</span></div>
+          <div class="feat"><span class="feat-mark"></span><span>Edição de 8 reels/mês</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-line"></div>
+      <div class="footer-text"><span class="orange">Bárbara Cordova</span></div>
+      <div class="footer-line"></div>
+    </div>
+  </div>
+
+  <!-- PROCESSO -->
+  <div class="page" id="page-processo">
+    <div class="header">
+      <div class="tag"><span class="tag-line"></span>Processo de Trabalho<span class="tag-line"></span></div>
+      <h1 class="title">Do sim até<br>o conteúdo pronto</h1>
+    </div>
+
+    <p class="process-intro">Um fluxo claro, sem ruídos, do fechamento até a entrega.</p>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">01</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <span class="step-tool">WhatsApp</span>
+          <h3 class="step-title">Fechamento</h3>
+          <p class="step-desc">Você confirma o plano escolhido, combinamos as datas do mês e a data de pagamento. <strong>O pagamento é feito via Pix antes do início</strong> — você paga, eu começo.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">02</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <span class="step-tool">WhatsApp</span>
+          <h3 class="step-title">Onboarding</h3>
+          <p class="step-desc">Coletamos todas as informações sobre o seu negócio, público e objetivos. É aqui que alinhamos tudo que será desenvolvido.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">03</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <span class="step-tool">Planejamento</span>
+          <h3 class="step-title">Planejamento de conteúdo</h3>
+          <p class="step-desc">Com base em tudo que você compartilhou, elaboro o planejamento completo — reels, direcionamentos de arte e sugestões de stories.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">04</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <span class="step-tool">Videochamada</span>
+          <h3 class="step-title">Aprovação do planejamento</h3>
+          <p class="step-desc">Realizamos uma reunião por videochamada para apresentar e aprovar o conteúdo planejado. Você sugere ajustes antes de qualquer produção começar.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">05</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <span class="step-tool">Encontro presencial</span>
+          <h3 class="step-title">Reunião de captação</h3>
+          <p class="step-desc">Nos encontramos uma vez por mês para gravar todos os conteúdos, já com o roteiro aprovado em mãos.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">06</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <span class="step-tool">Edição</span>
+          <h3 class="step-title">Produção dos vídeos</h3>
+          <p class="step-desc">Edito todos os reels conforme o planejamento aprovado, com a identidade e o tom da sua marca.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">07</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <span class="step-tool">Google Drive</span>
+          <h3 class="step-title">Entrega & aprovação final</h3>
+          <p class="step-desc">Os vídeos editados são entregues via Google Drive, organizados e prontos. Você revisa e aprova — ou pede ajustes antes de publicar.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">08</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <span class="step-tool">Por sua conta</span>
+          <h3 class="step-title">Publicação</h3>
+          <p class="step-desc">Com tudo aprovado, a publicação fica por sua conta — você decide o melhor momento para cada conteúdo ir ao ar.</p>
+          <span class="client-tag">Responsabilidade do cliente</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">09</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <span class="step-tool">Ciclo mensal</span>
+          <h3 class="step-title">Próximo mês</h3>
+          <p class="step-desc">O ciclo recomeça — evoluindo mês a mês com base nos resultados e no crescimento do seu perfil.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer" style="margin-top: 0.4rem;">
+      <div class="footer-line"></div>
+      <div class="footer-text"><span class="orange">Bárbara Cordova</span></div>
+      <div class="footer-line"></div>
+    </div>
+  </div>
+
+  <script>
+  function showPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+  </script>
+
+</body>
+</html>
